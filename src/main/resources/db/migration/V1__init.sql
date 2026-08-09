@@ -1,12 +1,12 @@
 CREATE TABLE users
 (
-    id            BINARY(16)   NOT NULL,
+    id            CHAR(36)     NOT NULL,
     username      VARCHAR(50)  NOT NULL,
     password_hash VARCHAR(100) NOT NULL,
     full_name     VARCHAR(120) NOT NULL,
     email         VARCHAR(255) NOT NULL,
     role          VARCHAR(20)  NOT NULL,
-    agent_id      BINARY(16)   NULL,
+    agent_id      CHAR(36)     NULL,
     created_at    DATETIME(6)  NOT NULL,
     updated_at    DATETIME(6)  NOT NULL,
 
@@ -30,11 +30,11 @@ CREATE TABLE users
 
 CREATE TABLE tickets
 (
-    id          BINARY(16)    NOT NULL,
+    id          CHAR(36)      NOT NULL,
     subject     VARCHAR(200)  NOT NULL,
     description VARCHAR(5000) NOT NULL,
     status      VARCHAR(20)   NOT NULL DEFAULT 'OPEN',
-    owner_id    BINARY(16)    NOT NULL,
+    owner_id    CHAR(36)      NOT NULL,
     created_at  DATETIME(6)   NOT NULL,
     updated_at  DATETIME(6)   NOT NULL,
 
