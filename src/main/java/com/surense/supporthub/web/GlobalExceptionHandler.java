@@ -1,9 +1,11 @@
 package com.surense.supporthub.web;
 
+import com.surense.supporthub.exception.BadRequestException;
 import com.surense.supporthub.exception.ConflictException;
 import com.surense.supporthub.exception.NotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -60,6 +62,17 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail handleAccessDenied(AccessDeniedException exception) {
         return problem(HttpStatus.FORBIDDEN, "You are not allowed to perform this action");
+    }
+
+    /** An unknown sort property arrives as user input, so it is a 400, not a 500. */
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ProblemDetail handleUnknownSortProperty(PropertyReferenceException exception) {
+        return problem(HttpStatus.BAD_REQUEST, "Cannot sort by unknown property '" + exception.getPropertyName() + "'");
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    public ProblemDetail handleBadRequest(BadRequestException exception) {
+        return problem(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
 
     @ExceptionHandler(NotFoundException.class)
