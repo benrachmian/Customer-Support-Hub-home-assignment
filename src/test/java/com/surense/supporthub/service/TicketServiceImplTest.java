@@ -61,7 +61,7 @@ class TicketServiceImplTest {
         verify(ticketRepository).saveAndFlush(saved.capture());
         assertThat(saved.getValue().getOwner()).isSameAs(alice);
         assertThat(saved.getValue().getStatus()).isEqualTo(TicketStatus.OPEN);
-        assertThat(response.ownerUsername()).isEqualTo("alice");
+        assertThat(response.ownerId()).isEqualTo(alice.getId());
     }
 
     @Test
@@ -147,11 +147,12 @@ class TicketServiceImplTest {
     @DisplayName("SECURITY: an agent's listing goes through the owner-to-agent join")
     void agentListingUsesAgentJoin() {
         User agent = TestFixtures.agent("agent1");
-        Ticket ticket = TestFixtures.ticket("Cannot log in", TestFixtures.customerOf("alice", agent));
+        User alice = TestFixtures.customerOf("alice", agent);
+        Ticket ticket = TestFixtures.ticket("Cannot log in", alice);
         when(ticketRepository.findByOwner_Agent_Id(agent.getId(), PAGE)).thenReturn(new PageImpl<>(List.of(ticket)));
 
         assertThat(ticketService.listTickets(TestFixtures.principal(agent), null, PAGE).content())
-                .extracting(TicketResponse::ownerUsername).containsExactly("alice");
+                .extracting(TicketResponse::ownerId).containsExactly(alice.getId());
 
         verify(ticketRepository).findByOwner_Agent_Id(eq(agent.getId()), any());
         verify(ticketRepository, never()).findAll(any(Pageable.class));

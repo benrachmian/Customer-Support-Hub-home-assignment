@@ -21,11 +21,5 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     Page<User> findByAgent_Id(UUID agentId, Pageable pageable);
 
-    /**
-     * Admin-only listing. No index on role: with three distinct values the
-     * optimiser would almost certainly scan anyway.
-     */
     Page<User> findByRole(Role role, Pageable pageable);
-
-    boolean existsByIdAndAgent_Id(UUID id, UUID agentId);
 }

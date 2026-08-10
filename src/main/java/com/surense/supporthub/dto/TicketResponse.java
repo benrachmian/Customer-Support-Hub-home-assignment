@@ -12,24 +12,19 @@ public record TicketResponse(
         String description,
         TicketStatus status,
         UUID ownerId,
-        String ownerUsername,
         Instant createdAt,
         Instant updatedAt
 ) {
 
-    /**
-     * Reading ownerUsername initialises the lazy owner association, so every
-     * query feeding this must fetch it eagerly or a page of 20 tickets becomes
-     * 21 queries.
-     */
     public static TicketResponse from(Ticket ticket) {
         return new TicketResponse(
                 ticket.getId(),
                 ticket.getSubject(),
                 ticket.getDescription(),
                 ticket.getStatus(),
+                // Only the id is read. It is the foreign key already present on
+                // the ticket row, so the lazy owner is never loaded.
                 ticket.getOwner().getId(),
-                ticket.getOwner().getUsername(),
                 ticket.getCreatedAt(),
                 ticket.getUpdatedAt()
         );
