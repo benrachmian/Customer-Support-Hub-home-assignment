@@ -1,0 +1,14 @@
+# Everything here would otherwise be uploaded to the daemon as build context,
+# and target/ in particular could leak a stale jar into the image.
+target/
+.git/
+.gitignore
+.gitattributes
+.idea/
+*.iml
+.vscode/
+*.log
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore
