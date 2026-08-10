@@ -38,10 +38,8 @@ public class UserServiceImpl implements UserService {
             }
             user.setEmail(email);
         }
-
-        // No save() call: inside a transaction Hibernate flushes the changes it
-        // detects on a managed entity.
-        return UserResponse.from(user);
+        
+        return UserResponse.from(userRepository.saveAndFlush(user));
     }
 
     private User loadCaller(AuthenticatedUser caller) {

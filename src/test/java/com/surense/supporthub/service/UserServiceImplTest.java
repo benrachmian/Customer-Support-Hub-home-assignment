@@ -63,6 +63,7 @@ class UserServiceImplTest {
         User agent = TestFixtures.agent("agent1");
         String originalEmail = agent.getEmail();
         when(userRepository.findById(agent.getId())).thenReturn(Optional.of(agent));
+        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(call -> call.getArgument(0));
 
         UserResponse response = userService.updateProfile(
                 TestFixtures.principal(agent), new UpdateProfileRequest("New Name", null));
@@ -91,6 +92,7 @@ class UserServiceImplTest {
     void updateProfileAllowsKeepingOwnEmail() {
         User agent = TestFixtures.agent("agent1");
         when(userRepository.findById(agent.getId())).thenReturn(Optional.of(agent));
+        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(call -> call.getArgument(0));
         when(userRepository.existsByEmailAndIdNot(agent.getEmail(), agent.getId())).thenReturn(false);
 
         UserResponse response = userService.updateProfile(
@@ -116,6 +118,7 @@ class UserServiceImplTest {
     void updateProfileTrimsInput() {
         User agent = TestFixtures.agent("agent1");
         when(userRepository.findById(agent.getId())).thenReturn(Optional.of(agent));
+        when(userRepository.saveAndFlush(any(User.class))).thenAnswer(call -> call.getArgument(0));
 
         UserResponse response = userService.updateProfile(
                 TestFixtures.principal(agent), new UpdateProfileRequest("  Padded Name  ", null));

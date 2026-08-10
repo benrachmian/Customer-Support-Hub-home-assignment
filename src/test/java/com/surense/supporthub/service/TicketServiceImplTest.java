@@ -188,6 +188,7 @@ class TicketServiceImplTest {
         User agent = TestFixtures.agent("agent1");
         Ticket ticket = TestFixtures.ticket("Cannot log in", TestFixtures.customerOf("alice", agent));
         when(ticketRepository.findById(ticket.getId())).thenReturn(Optional.of(ticket));
+        when(ticketRepository.saveAndFlush(any(Ticket.class))).thenAnswer(call -> call.getArgument(0));
 
         TicketResponse response = ticketService.updateStatus(TestFixtures.principal(agent), ticket.getId(),
                 new UpdateTicketStatusRequest(TicketStatus.IN_PROGRESS));

@@ -36,8 +36,6 @@ public class TicketServiceImpl implements TicketService {
 
         Ticket ticket = new Ticket(request.subject().trim(), request.description().trim(), owner);
 
-        // saveAndFlush so the generated id and CreationTimestamp are populated
-        // before the entity is mapped to the response.
         return TicketResponse.from(ticketRepository.saveAndFlush(ticket));
     }
 
@@ -67,13 +65,13 @@ public class TicketServiceImpl implements TicketService {
     public TicketResponse updateStatus(AuthenticatedUser caller, UUID ticketId, UpdateTicketStatusRequest request) {
         Ticket ticket = loadVisibleTicket(caller, ticketId);
         ticket.setStatus(request.status());
-        return TicketResponse.from(ticket);
+
+        // Dirty checking alone would persist this, but only at commit - after the
+        // response was built. @UpdateTimestamp fires during the flush, so mapping
+        // before it returns the previous updatedAt to the caller.
+        return TicketResponse.from(ticketRepository.saveAndFlush(ticket));
     }
 
-    /**
-     * A ticket the caller may not see is reported as missing, exactly like one
-     * that does not exist. Distinguishing them would confirm which ids are real.
-     */
     private Ticket loadVisibleTicket(AuthenticatedUser caller, UUID ticketId) {
         return ticketRepository.findById(ticketId)
                 .filter(ticket -> isVisibleTo(caller, ticket))

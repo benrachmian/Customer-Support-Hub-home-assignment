@@ -48,9 +48,6 @@ public class CustomerServiceImpl implements CustomerService {
                 Role.CUSTOMER,
                 agent);
 
-        // saveAndFlush, not save: @CreationTimestamp is populated during the
-        // insert, so a queued persist would map to a response with a null
-        // createdAt.
         return UserResponse.from(userRepository.saveAndFlush(customer));
     }
 
@@ -78,11 +75,6 @@ public class CustomerServiceImpl implements CustomerService {
         return UserResponse.from(customer);
     }
 
-    /**
-     * Deliberately collapses "does not exist", "is not a customer" and "belongs
-     * to another agent" into one 404. A 403 would confirm the id is real, which
-     * is all an attacker needs to enumerate the customer base.
-     */
     private boolean isVisibleTo(AuthenticatedUser caller, User customer) {
         if (caller.getRole() == Role.ADMIN) {
             return true;
