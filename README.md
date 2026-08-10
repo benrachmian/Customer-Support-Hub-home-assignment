@@ -66,9 +66,9 @@ docker compose down -v
 
 ### Bootstrap users
 
-Nothing in the specification creates the first users — agents create customers and admins create
-agents, so the chain has to start somewhere. On startup the application creates these **if they do
-not already exist**:
+The specification says agents create customers, but never says who creates agents — there is no such
+endpoint, so an agent has to exist before anything else can happen. On startup the application
+creates these **if they do not already exist**:
 
 | Username | Password | Role |
 |---|---|---|

@@ -13,10 +13,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Nothing in the system can create the first users: agents create customers and
- * admins create agents, so the chain has to start somewhere. Seeding here rather
- * than in a Flyway migration keeps a BCrypt hash of a known password out of the
- * repository, and lets the app hash with the same encoder it uses everywhere.
+ * Agents create customers, but nothing creates agents: the specification never
+ * says who does, so there is no such endpoint and one has to exist up front.
+ * Seeding here rather than in a Flyway migration keeps a BCrypt hash of a known
+ * password out of the repository, and lets the app hash with the same encoder it
+ * uses everywhere.
  */
 @Slf4j
 @Component
