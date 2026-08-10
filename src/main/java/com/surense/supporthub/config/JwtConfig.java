@@ -22,12 +22,6 @@ import java.util.UUID;
 @Configuration
 public class JwtConfig {
 
-    /**
-     * Generated fresh on each boot, so a restart invalidates outstanding tokens.
-     * Fine for an exercise and for a single instance; a real deployment would
-     * load a persisted key so that tokens survive restarts and multiple
-     * instances can verify each other's.
-     */
     @Bean
     public RSAKey rsaKey() throws NoSuchAlgorithmException {
         KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
@@ -45,13 +39,11 @@ public class JwtConfig {
         return new ImmutableJWKSet<>(new JWKSet(rsaKey));
     }
 
-    /** Signs tokens at login. */
     @Bean
     public JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource) {
         return new NimbusJwtEncoder(jwkSource);
     }
 
-    /** Verifies them on every subsequent request. */
     @Bean
     public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
         return NimbusJwtDecoder.withPublicKey(rsaKey.toRSAPublicKey()).build();

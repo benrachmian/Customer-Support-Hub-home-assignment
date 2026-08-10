@@ -63,20 +63,4 @@ public class Ticket {
         this.description = description;
         this.owner = owner;
     }
-
-    @Override
-    public boolean equals(Object other) {
-        if (this == other) {
-            return true;
-        }
-        if (!(other instanceof Ticket ticket)) {
-            return false;
-        }
-        return id != null && id.equals(ticket.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Ticket.class.hashCode();
-    }
 }

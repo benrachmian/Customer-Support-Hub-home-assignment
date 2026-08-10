@@ -86,20 +86,4 @@ public class User {
     public boolean isAdmin() {
         return role == Role.ADMIN;
     }
-
-    @Override
-    public boolean equals(Object other) {
-        if (this == other) {
-            return true;
-        }
-        if (!(other instanceof User user)) {
-            return false;
-        }
-        return id != null && id.equals(user.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return User.class.hashCode();
-    }
 }

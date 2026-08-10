@@ -14,8 +14,6 @@ public record CreateCustomerRequest(
         @Pattern(regexp = "^[a-zA-Z0-9._-]+$", message = "may contain only letters, digits, dot, underscore and hyphen")
         String username,
 
-        /* BCrypt silently ignores anything past 72 bytes, so accepting longer
-           would mean two different passwords could both let you in. */
         @NotBlank
         @Size(min = 8, max = 72)
         String password,
