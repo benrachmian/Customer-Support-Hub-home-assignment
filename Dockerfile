@@ -23,8 +23,9 @@ WORKDIR /app
 
 RUN groupadd --system spring && useradd --system --gid spring spring
 
-COPY --from=build /build/target/*.jar app.jar
-RUN chown spring:spring app.jar
+# Ownership is set during the copy. A separate RUN chown would rewrite the whole
+# jar into a second layer, shipping it twice.
+COPY --from=build --chown=spring:spring /build/target/*.jar app.jar
 
 # A container breakout starts from whatever user the process runs as.
 USER spring
