@@ -32,10 +32,6 @@ public class CustomerController {
 
     private final CustomerService customerService;
 
-    /**
-     * The annotation covers the role question; whose customer it is stays in the
-     * service, where the data needed to answer it lives.
-     */
     @PostMapping
     @PreAuthorize("hasAnyRole('AGENT', 'ADMIN')")
     public ResponseEntity<UserResponse> createCustomer(@AuthenticationPrincipal AuthenticatedUser caller,

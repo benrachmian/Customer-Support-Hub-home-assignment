@@ -50,10 +50,6 @@ public class GlobalExceptionHandler {
                 "Parameter '" + exception.getName() + "' has an invalid value: " + exception.getValue());
     }
 
-    /**
-     * Deliberately generic: distinguishing "no such user" from "wrong password"
-     * would let anyone enumerate valid usernames.
-     */
     @ExceptionHandler(AuthenticationException.class)
     public ProblemDetail handleAuthentication(AuthenticationException exception) {
         return problem(HttpStatus.UNAUTHORIZED, "Invalid username or password");
@@ -64,7 +60,6 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.FORBIDDEN, "You are not allowed to perform this action");
     }
 
-    /** An unknown sort property arrives as user input, so it is a 400, not a 500. */
     @ExceptionHandler(PropertyReferenceException.class)
     public ProblemDetail handleUnknownSortProperty(PropertyReferenceException exception) {
         return problem(HttpStatus.BAD_REQUEST, "Cannot sort by unknown property '" + exception.getPropertyName() + "'");
@@ -85,10 +80,6 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.CONFLICT, exception.getMessage());
     }
 
-    /**
-     * The safety net behind the service-layer uniqueness checks, which can lose
-     * a race between two concurrent requests. The database index cannot.
-     */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail handleDataIntegrity(DataIntegrityViolationException exception) {
         log.warn("Database constraint violated", exception);

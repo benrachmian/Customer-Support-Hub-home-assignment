@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
             }
             user.setEmail(email);
         }
-        
+
         return UserResponse.from(userRepository.saveAndFlush(user));
     }
 

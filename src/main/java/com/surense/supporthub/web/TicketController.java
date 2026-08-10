@@ -35,7 +35,6 @@ public class TicketController {
 
     private final TicketService ticketService;
 
-    /** Agents are absent by design: the spec grants them search, not creation. */
     @PostMapping
     @PreAuthorize("hasAnyRole('CUSTOMER', 'ADMIN')")
     public ResponseEntity<TicketResponse> createTicket(@AuthenticationPrincipal AuthenticatedUser caller,
@@ -48,7 +47,6 @@ public class TicketController {
         return ResponseEntity.created(location).body(created);
     }
 
-    /** Open to every role; which tickets come back is decided by the caller's role. */
     @GetMapping
     public PageResponse<TicketResponse> listTickets(@AuthenticationPrincipal AuthenticatedUser caller,
                                                     @RequestParam(required = false) TicketStatus status,
